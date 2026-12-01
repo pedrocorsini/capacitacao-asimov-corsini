@@ -8,7 +8,7 @@ Capacitação da semana 03 sobre TypeScript.
 - Cadastro, edição, conclusão e remoção de tarefas.
 - Organização por status e filtro por prioridade.
 - Persistência dos dados no navegador com `localStorage`.
-- Testes unitários com Vitest e workflow de compilação e publicação no GitHub Actions.
+- Testes unitários com Vitest e aplicação do Prettier;
 - Implementação do CI worflow no GitHub Actions.
 
 ## Lista de tarefas
