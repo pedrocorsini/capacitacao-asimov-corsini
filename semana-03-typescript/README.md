@@ -9,6 +9,7 @@ Capacitação da semana 03 sobre TypeScript.
 - Organização por status e filtro por prioridade.
 - Persistência dos dados no navegador com `localStorage`.
 - Testes unitários com Vitest e workflow de compilação e publicação no GitHub Actions.
+- Implementação do CI worflow no GitHub Actions.
 
 ## Lista de tarefas
 
