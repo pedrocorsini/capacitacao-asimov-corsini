@@ -88,9 +88,11 @@ function renderTasks(): void {
     }
     li.append(dates);
 
-    if (task.status == "Pendente") pendingList.appendChild(li);
-    if (task.status == "Em Andamento") inProgressList.appendChild(li);
-    if (task.status == "Concluída") completedList.appendChild(li);
+    switch (task.status){
+      case Status.PENDING: pendingList.appendChild(li); break;
+      case Status.IN_PROGRESS: inProgressList.appendChild(li); break;
+      case Status.COMPLETED: completedList.appendChild(li); break;
+    }
 
     const removeButton = document.createElement("button");
     removeButton.type = "button";
@@ -115,7 +117,6 @@ function renderTasks(): void {
 
     if (task.status !== Status.COMPLETED) {
       actions.append(completeButton);
-      li.appendChild(actions);
     }
     actions.append(editButton, removeButton);
     li.appendChild(actions);
@@ -254,15 +255,13 @@ taskForm.addEventListener("submit", (event) => {
   esconderCampos();
 });
 
-let aberto = false;
 newTaskButton.addEventListener("click", () => {
-  if (!aberto) {
+  if (taskForm.hidden) {
     limparFormulario();
     mostrarCampos();
-    aberto = true;
   } else {
+    limparFormulario();
     esconderCampos();
-    aberto = false;
   }
 });
 
