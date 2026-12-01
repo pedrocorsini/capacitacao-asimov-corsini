@@ -3,6 +3,7 @@
 Capacitação da semana 03 sobre TypeScript.
 
 - Aplicação desenvolvida em [lista-tarefas/](lista-tarefas/).
+- Deploy no [GitHub Pages](https://pedrocorsini.github.io/capacitacao-asimov-corsini/semana-03-typescript/lista-tarefas/src/index.html).
 - Branch `semana-03-typescript` criada. [Ver todos os commits](https://github.com/pedrocorsini/capacitacao-asimov-corsini/commits/semana-03-typescript/).
 - Cadastro, edição, conclusão e remoção de tarefas.
 - Organização por status e filtro por prioridade.
