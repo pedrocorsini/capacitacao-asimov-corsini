@@ -88,6 +88,15 @@ body {
 }
 
 .task-list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  row-gap: 10px;
+}
+
+.task-list ul {
   display: grid;
   gap: 0.75rem;
   list-style: none;
@@ -101,9 +110,23 @@ body {
   min-width: 0;
   transition: background-color 0.3s ease;
   padding: 0.875rem 1rem;
-  background-color: var(--color-surface);
+  background-color: var(--bg, var(--color-surface));
   border: 1px solid var(--color-border);
+  border-left: 4px solid var(--accent, var(--color-border));
   overflow-wrap: anywhere;
+}
+
+.task-list-pending li {
+  --bg: #2a2720;
+  --accent: #e0a84a;
+}
+.task-list-in-progress li {
+  --bg: #1f2a33;
+  --accent: #4aa3df;
+}
+.task-list-completed li {
+  --bg: #1d2e25;
+  --accent: #4caf7d;
 }
 
 .task-header {
@@ -324,6 +347,7 @@ body {
 
   .create-task,
   #taskList,
+  .task-list,
   .task-form:not([hidden]) {
     grid-template-columns: minmax(0, 1fr);
   }

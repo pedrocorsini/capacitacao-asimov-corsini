@@ -112,6 +112,7 @@ function renderTasks(): void {
 
     const actions = document.createElement("div");
     actions.className = "task-actions";
+
     if (task.status !== Status.COMPLETED) {
       actions.append(completeButton);
       li.appendChild(actions);
