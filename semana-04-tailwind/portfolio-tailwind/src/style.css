@@ -4,7 +4,6 @@
   --font-sans: "Archivo", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -59,4 +58,36 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: "Archivo", system-ui, sans-serif;
+}
+
+.theme-toggle svg {
+  grid-area: 1 / 1;
+}
+
+.theme-toggle .theme-sun,
+:root[data-theme="light"] .theme-toggle .theme-moon {
+  opacity: 0;
+}
+
+:root[data-theme="light"] .theme-toggle .theme-sun {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle,
+  .theme-toggle svg {
+    transition: transform 220ms ease, opacity 220ms ease;
+  }
+
+  .theme-toggle .theme-sun {
+    transform: rotate(-45deg) scale(0.8);
+  }
+
+  :root[data-theme="light"] .theme-toggle .theme-moon {
+    transform: rotate(45deg) scale(0.8);
+  }
+
+  :root[data-theme="light"] .theme-toggle .theme-sun {
+    transform: rotate(0) scale(1);
+  }
 }
