@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
-// https://vite.dev/config/
-export default defineConfig({
+const pagesBase = '/capacitacao-asimov-corsini/semana-04-tailwind/portfolio-tailwind/'
+
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? pagesBase : '/',
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
@@ -10,4 +12,4 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
   ],
-})
+}))
