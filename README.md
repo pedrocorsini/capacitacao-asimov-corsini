@@ -1,6 +1,6 @@
 <div align="center">
 
-# Olá, sou Pedro Corsini 👋
+# Olá, sou Pedro Corsini
 
 ### Estudante de Engenharia de Computação na UNIFEI
 
@@ -57,8 +57,8 @@ Sou **estudante de Engenharia de Computação na Universidade Federal de Itajub�
 | --- | --- | --- | --- |
 | Semana 1 | 03/11 a 10/11 | [Git e GitHub](semana-01-git/) | ✅ Concluído |
 | Semana 2 | 10/11 a 17/11 | [HTML e CSS](semana-02-html-css/) | ✅ Concluído |
-| Semana 3 | 17/11 a 01/12 | [TypeScript](semana-03-typescript/) | 🔄 Em andamento |
-| Semana 4 | 01/12 a 08/12 | Tailwind CSS | ⬜ Não iniciado |
+| Semana 3 | 17/11 a 01/12 | [TypeScript](semana-03-typescript/) | ✅ Concluído |
+| Semana 4 | 01/12 a 08/12 | [Tailwind CSS](semana-04-tailwind/) | ✅ Concluído |
 | Semana 5 | 08/12 a 15/12 | Angular — Parte 1 | ⬜ Não iniciado |
 | Semana 6 | 15/12 a 22/12 | Angular — Parte 2 | ⬜ Não iniciado |
 | — | 23/12 a 04/01 | Recesso de fim de ano | — |
@@ -75,23 +75,10 @@ Sou **estudante de Engenharia de Computação na Universidade Federal de Itajub�
 ```text
 capacitacao-asimov-corsini/
 ├── semana-01-git/
-│   └── README.md               # Entregas e objetivos de Git e GitHub
 ├── semana-02-html-css/
-│   ├── portfolio/
-│   │   ├── assets/
-│   │   │   ├── css/
-│   │   │   │   └── style.css   # Estilos, responsividade e animações
-│   │   │   ├── images/         # Foto pessoal e imagens dos projetos
-│   │   │   └── js/
-│   │   │       └── theme.js    # Alternância e persistência do tema
-│   │   └── index.html          # Página do portfólio
-│   ├── udemy/
-│   │   ├── basico/             # Exemplos e materiais de HTML e CSS
-│   │   └── exercicios/
-│   │       └── Exercício 1/    # Exercício prático e gabarito
-│   └── README.md               # Entregas e objetivos de HTML e CSS
-├── .gitignore
-└── README.md                   # Apresentação e cronograma da capacitação
+├── semana-03-typescript/
+├── semana-04-tailwind/
+└── README.md
 ```
 
 ## Estatísticas do GitHub
