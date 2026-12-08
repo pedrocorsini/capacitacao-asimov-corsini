@@ -5,47 +5,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#161c1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
   <title>Pedro Corsini | Portfólio</title>
-  <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="src/assets/css/style.css">
 </head>
 
 <body>
 
-  <header>
-    <nav class="container">
-      <a class="home-button" href="#home">@corsini</a>
-      <ul>
-        <li>
-          <button class="theme-toggle" type="button" aria-label="Modo claro" aria-pressed="false" hidden>
-            <svg class="theme-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/>
-            </svg>
-            <svg class="theme-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
-            </svg>
-          </button>
-        </li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#contatos">Contato</a></li>
+  <header class="sticky top-0 z-50 border-b border-hairline bg-bg/80 backdrop-blur-md">
+    <nav aria-label="Navegação principal"
+      class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <a href="#home" class="font-mono text-sm tracking-widest text-ink">
+        @corsini
+      </a>
+
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted">
+        <li><a class="transition-colors hover:text-ink" href="#sobre">Sobre</a></li>
+        <li><a class="transition-colors hover:text-ink" href="#skills">Skills</a></li>
+        <li><a class="transition-colors hover:text-ink" href="#projetos">Projetos</a></li>
+        <li><a class="transition-colors hover:text-ink" href="#contatos">Contato</a></li>
       </ul>
+
     </nav>
   </header>
 
   <main>
-    <section id="home" class="container">
-      <img src="assets/images/corsini_square.webp" alt="Pedro Corsini">
-      <h1>Pedro Corsini</h1>
-      <div>
-        <p class="description">Engenharia de Computação. Trainee Asimov Jr.</p>
-        <a class="button" href="#projetos">Explorar Projetos <span aria-hidden="true">↗</span></a>
+    <section id="home" class="mx-auto grid min-h-0 w-full max-w-7xl items-start gap-12 px-6 pt-12 pb-20 md:grid-cols-12 md:pt-16 md:pb-28">
+
+      <figure class="mx-auto w-full max-w-sm md:col-span-5 md:justify-self-start">
+        <div class="overflow-hidden border border-hairline bg-surface">
+          <img src="/src/assets/images/corsini_square.webp" alt="Pedro Corsini" class="aspect-square w-full object-cover"
+            fetchpriority="high">
+        </div>
+      </figure>
+
+      <div class="md:col-span-7">
+        <p class="mb-6 font-mono text-xs tracking-[0.2em] text-accent">
+          UNIFEI · Itajubá, MG
+        </p>
+
+        <h1 class="max-w-4xl text-6xl font-semibold leading-[0.88] tracking-[-0.04em] text-ink sm:text-7xl lg:text-8xl">
+          Pedro Corsini
+        </h1>
+
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl">
+          Engenharia de Computação.
+          <span class="block">Trainee Asimov Jr.</span>
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="#projetos"
+            class="bg-accent px-6 py-3 font-medium text-accent-ink transition-transform hover:scale-105">
+            Ver projetos ↓
+          </a>
+
+          <a href="https://github.com/pedrocorsini" target="_blank" rel="noopener noreferrer"
+            class="border border-hairline px-6 py-3 text-ink transition-colors hover:bg-surface">
+            GitHub ↗
+          </a>
+        </div>
       </div>
-      <p class="foot">UNIFEI - Itajubá, MG</p>
-      <a class="github" href="https://github.com/pedrocorsini" target="_blank"
-        rel="noopener noreferrer">github.com/pedrocorsini</a>
     </section>
 
     <section id="sobre" class="container">
@@ -149,8 +171,10 @@
       <h2 id="contatos-titulo">Contato</h2>
 
       <ul class="contact-list">
-        <li><a class="contact-link" href="https://www.linkedin.com/in/pedrocorsini/">LinkedIn <span aria-hidden="true">↗</span></a></li>
-        <li><a class="contact-link" href="https://www.instagram.com/corsiniz_/">Instagram <span aria-hidden="true">↗</span></a></li>
+        <li><a class="contact-link" href="https://www.linkedin.com/in/pedrocorsini/">LinkedIn <span
+              aria-hidden="true">↗</span></a></li>
+        <li><a class="contact-link" href="https://www.instagram.com/corsiniz_/">Instagram <span
+              aria-hidden="true">↗</span></a></li>
         <li><a class="contact-link" href="mailto:pedrocorsini013@gmail.com">pedrocorsini013@gmail.com</a></li>
       </ul>
     </section>
@@ -160,6 +184,8 @@
   <footer id="footer" class="container">
     <p>© 2026 Pedro Corsini. Todos os direitos reservados.</p>
   </footer>
+
+  <script type="module" src="/src/main.ts"></script>
 
 </body>
 
