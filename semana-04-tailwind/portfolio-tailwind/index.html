@@ -254,25 +254,48 @@
       </div>
     </section>
 
-    <section id="contatos" class="container" aria-labelledby="contatos-titulo">
-      <h2 id="contatos-titulo">Contato</h2>
+    <section id="contatos" aria-labelledby="contatos-titulo"
+      class="mx-auto grid w-full max-w-7xl scroll-mt-24 gap-10 border-t border-hairline px-6 py-20 md:grid-cols-12 md:py-28">
+      <div class="md:col-span-4">
+        <p class="mb-4 font-mono text-xs tracking-[0.2em] text-accent">
+          04 — CONTATO
+        </p>
+        <h2 id="contatos-titulo" class="text-4xl font-semibold leading-[0.95] tracking-[-0.03em] text-ink md:text-6xl">
+          Contato
+        </h2>
+      </div>
 
-      <ul class="contact-list">
-        <li><a class="contact-link" href="https://www.linkedin.com/in/pedrocorsini/">LinkedIn <span
-              aria-hidden="true">↗</span></a></li>
-        <li><a class="contact-link" href="https://www.instagram.com/corsiniz_/">Instagram <span
-              aria-hidden="true">↗</span></a></li>
-        <li><a class="contact-link" href="mailto:pedrocorsini013@gmail.com">pedrocorsini013@gmail.com</a></li>
-      </ul>
+      <div class="md:col-span-8">
+        <a class="break-all text-2xl text-ink underline decoration-hairline underline-offset-8 transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-3xl md:text-4xl"
+          href="mailto:pedrocorsini013@gmail.com">
+          pedrocorsini013@gmail.com
+        </a>
+
+        <ul aria-label="Redes sociais" class="mt-10 flex flex-wrap gap-x-8 gap-y-4">
+          <li>
+            <a class="text-muted transition-colors hover:text-ink" href="https://www.linkedin.com/in/pedrocorsini/"
+              target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </li>
+          <li>
+            <a class="text-muted transition-colors hover:text-ink" href="https://www.instagram.com/corsiniz_/"
+              target="_blank" rel="noopener noreferrer">
+              Instagram ↗
+            </a>
+          </li>
+        </ul>
+      </div>
     </section>
 
-  </main>
+    <footer class="border-t border-hairline px-6 py-6">
+      <div class="mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-2 font-mono text-xs text-muted">
+        <p>© 2026 Pedro Corsini. Todos os direitos reservados.</p>
+        <p>Feito com Tailwind CSS</p>
+      </div>
+    </footer>
 
-  <footer id="footer" class="container">
-    <p>© 2026 Pedro Corsini. Todos os direitos reservados.</p>
-  </footer>
-
-  <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/main.ts"></script>
 
 </body>
 
