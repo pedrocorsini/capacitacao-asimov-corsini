@@ -47,10 +47,10 @@
 
       <ul id="primary-links"
         class="order-3 hidden w-full space-y-4 border-t border-hairline pt-4 font-mono text-xs text-muted md:order-2 md:ml-auto md:flex md:w-auto md:items-center md:gap-6 md:space-y-0 md:border-0 md:pt-0">
-        <li><a class="transition-colors hover:text-ink" href="#sobre">Sobre</a></li>
-        <li><a class="transition-colors hover:text-ink" href="#skills">Skills</a></li>
-        <li><a class="transition-colors hover:text-ink" href="#projetos">Projetos</a></li>
-        <li><a class="transition-colors hover:text-ink" href="#contatos">Contato</a></li>
+        <li><a class="nav-link" href="#sobre">Sobre</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#projetos">Projetos</a></li>
+        <li><a class="nav-link" href="#contatos">Contato</a></li>
       </ul>
     </nav>
 
@@ -95,8 +95,8 @@
       </div>
     </section>
 
-    <section aria-labelledby="stack-title" class="border-y border-hairline py-5">
-      <h2 id="stack-title" class="sr-only">Tecnologias e ferramentas</h2>
+    <section aria-labelledby="stack-container" class="border-y border-hairline py-5">
+      <h2 id="stack-container" class="sr-only">Tecnologias e ferramentas</h2>
 
       <div
         class="group overflow-hidden motion-reduce:overflow-x-auto mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
@@ -106,12 +106,12 @@
     </section>
 
     <section id="sobre"
-      class="mx-auto grid w-full max-w-7xl scroll-mt-24 gap-10 border-t border-hairline px-6 py-20 md:grid-cols-12 md:py-28">
+      class="section-container">
       <div class="md:col-span-4" data-reveal>
-        <p class="mb-4 font-mono text-xs tracking-[0.2em] text-accent">
+        <p class="section-index">
           01 — SOBRE
         </p>
-        <h2 class="text-4xl font-semibold leading-[0.95] tracking-[-0.03em] text-ink md:text-6xl">
+        <h2 class="section-title">
           Aprendo <span class="font-serif italic font-normal">construindo.</span>
         </h2>
       </div>
@@ -150,21 +150,21 @@
 
 
     <section id="skills"
-      class="mx-auto grid w-full max-w-7xl scroll-mt-24 gap-10 border-t border-hairline px-6 py-20 md:grid-cols-12 md:py-28">
+      class="section-container">
       <div class="md:col-span-4" data-reveal>
-        <p class="mb-4 font-mono text-xs tracking-[0.2em] text-accent">
+        <p class="section-index">
           02 — SKILLS
         </p>
-        <h2 class="text-4xl font-semibold leading-[0.95] tracking-[-0.03em] text-ink md:text-6xl">
+        <h2 class="section-title">
           Skills
         </h2>
       </div>
 
       <dl class="grid gap-x-8 md:col-span-8 md:grid-cols-2" data-reveal style="--i: 1">
         <div class="py-6">
-          <dt class="font-mono text-xs uppercase tracking-[0.16em] text-accent">Base</dt>
+          <dt class="skill-label">Base</dt>
           <dd class="mt-4">
-            <p class="mb-2 text-xl font-medium text-ink">C · C++ · Python</p>
+            <p class="skill-items">C · C++ · Python</p>
             <p class="text-sm leading-relaxed text-muted">Meu primeiro contato com programação foi com C na faculdade,
               aprendi uma sólida lógica com C, partindo
               pra
@@ -173,9 +173,9 @@
         </div>
 
         <div class="py-6">
-          <dt class="font-mono text-xs uppercase tracking-[0.16em] text-accent">Back-end</dt>
+          <dt class="skill-label">Back-end</dt>
           <dd class="mt-4">
-            <p class="mb-2 text-xl font-medium text-ink">Java · Spring Boot · APIs Rest · TypeScript</p>
+            <p class="skill-items">Java · Spring Boot · APIs Rest · TypeScript</p>
             <p class="text-sm leading-relaxed text-muted">Aprofundei meus conhecimentos em Programação Orientada a
               Objetos com Java e Spring Boot, desenvolvendo
               APIs
@@ -184,9 +184,9 @@
         </div>
 
         <div class="py-6">
-          <dt class="font-mono text-xs uppercase tracking-[0.16em] text-accent">Ferramentas</dt>
+          <dt class="skill-label">Ferramentas</dt>
           <dd class="mt-4">
-            <p class="mb-2 text-xl font-medium text-ink">PostgreSQL · Git · Docker · OpenCV · Linux</p>
+            <p class="skill-items">PostgreSQL · Git · Docker · OpenCV · Linux</p>
             <p class="text-sm leading-relaxed text-muted">PostgreSQL, Git, Docker, OpenCV e Linux fazem parte das
               ferramentas que uso no dia a dia em projetos de
               software e visão computacional.</p>
@@ -194,9 +194,9 @@
         </div>
 
         <div class="py-6">
-          <dt class="font-mono text-xs uppercase tracking-[0.16em] text-accent">Idiomas</dt>
+          <dt class="skill-label">Idiomas</dt>
           <dd class="mt-4">
-            <p class="mb-2 text-xl font-medium text-ink">Português nativo · Inglês avançado</p>
+            <p class="skill-items">Português nativo · Inglês avançado</p>
             <p class="text-sm leading-relaxed text-muted">Inglês com certificação Cambridge B2.</p>
           </dd>
         </div>
@@ -205,15 +205,15 @@
 
     <section id="projetos" class="mx-auto w-full max-w-7xl scroll-mt-24 border-t border-hairline px-6 py-20 md:py-28">
       <header class="mb-12" data-reveal>
-        <p class="mb-4 font-mono text-xs tracking-[0.2em] text-accent">
+        <p class="section-index">
           03 — PROJETOS
         </p>
-        <h2 class="text-4xl font-semibold leading-[0.95] tracking-[-0.03em] text-ink md:text-6xl">
+        <h2 class="section-title">
           Projetos que <span class="font-serif italic font-normal">construí.</span>
         </h2>
       </header>
 
-      <article class="grid overflow-hidden border border-hairline bg-surface md:grid-cols-2">
+      <article class="project-card grid md:grid-cols-2">
         <div class="flex flex-col items-start p-6 md:p-10">
           <p class="mb-4 font-mono text-xs tracking-[0.16em] text-accent">
             01 — DESTAQUE
@@ -227,11 +227,11 @@
             perfil público. SPA em React consumindo uma API REST em Java.
           </p>
           <div class="mt-auto flex flex-wrap gap-5 pt-8">
-            <a class="text-ink underline decoration-hairline underline-offset-4 hover:text-accent"
+            <a class="project-link"
               href="https://www.corsabox.app/" target="_blank" rel="noopener noreferrer">
               Visitar site ↗
             </a>
-            <a class="text-ink underline decoration-hairline underline-offset-4 hover:text-accent"
+            <a class="project-link"
               href="https://github.com/pedrocorsini/corsabox" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
@@ -246,7 +246,7 @@
       </article>
 
       <div class="mt-6 grid gap-6 md:grid-cols-2">
-        <article class="overflow-hidden border border-hairline bg-surface">
+        <article class="project-card">
           <div class="p-6">
             <p class="mb-3 font-mono text-xs tracking-[0.16em] text-accent">02</p>
             <h3 class="text-2xl font-semibold text-ink">Project Hail Mary++</h3>
@@ -255,7 +255,7 @@
               Analisador léxico e sintático de uma linguagem didática inspirada em
               C/C++, criada para o estudo de compiladores.
             </p>
-            <a class="mt-6 inline-block text-ink underline decoration-hairline underline-offset-4 hover:text-accent"
+            <a class="mt-6 inline-block project-link"
               href="https://github.com/pedrocorsini/project-hail-mary-pp" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
@@ -267,7 +267,7 @@
           </a>
         </article>
 
-        <article class="overflow-hidden border border-hairline bg-surface">
+        <article class="project-card">
           <div class="p-6">
             <p class="mb-3 font-mono text-xs tracking-[0.16em] text-accent">03</p>
             <h3 class="text-2xl font-semibold text-ink">4-bit MicroCore</h3>
@@ -276,7 +276,7 @@
               Microcontrolador de 4 bits em Verilog HDL para a FPGA DE10-Lite, com
               fins educacionais.
             </p>
-            <a class="mt-6 inline-block text-ink underline decoration-hairline underline-offset-4 hover:text-accent"
+            <a class="mt-6 inline-block project-link"
               href="https://github.com/pedrocorsini/4bit-microcore" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
@@ -291,12 +291,12 @@
     </section>
 
     <section id="contatos" aria-labelledby="contatos-titulo"
-      class="mx-auto grid w-full max-w-7xl scroll-mt-24 gap-10 border-t border-hairline px-6 py-20 md:grid-cols-12 md:py-28">
+      class="section-container">
       <div class="md:col-span-4" data-reveal>
-        <p class="mb-4 font-mono text-xs tracking-[0.2em] text-accent">
+        <p class="section-index">
           04 — CONTATO
         </p>
-        <h2 id="contatos-titulo" class="text-4xl font-semibold leading-[0.95] tracking-[-0.03em] text-ink md:text-6xl">
+        <h2 id="contatos-titulo" class="section-title">
           Contato
         </h2>
       </div>
@@ -309,13 +309,13 @@
 
         <ul aria-label="Redes sociais" class="mt-10 flex flex-wrap gap-x-8 gap-y-4">
           <li>
-            <a class="text-muted transition-colors hover:text-ink" href="https://www.linkedin.com/in/pedrocorsini/"
+            <a class="text-muted nav-link" href="https://www.linkedin.com/in/pedrocorsini/"
               target="_blank" rel="noopener noreferrer">
               LinkedIn ↗
             </a>
           </li>
           <li>
-            <a class="text-muted transition-colors hover:text-ink" href="https://www.instagram.com/corsiniz_/"
+            <a class="text-muted nav-link" href="https://www.instagram.com/corsiniz_/"
               target="_blank" rel="noopener noreferrer">
               Instagram ↗
             </a>
