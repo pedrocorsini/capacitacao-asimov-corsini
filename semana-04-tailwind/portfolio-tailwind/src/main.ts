@@ -1,4 +1,5 @@
-import './style.css'
+import './assets/css/style.css'
+import "./marquee";
 
 const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle')
 const themeColor = document.querySelector<HTMLMetaElement>(
@@ -58,3 +59,11 @@ if (menuToggle && primaryLinks) {
   })
 }
 
+const track = document.querySelector<HTMLElement>("[data-marquee-track]");
+const original = track?.firstElementChild;
+
+if (track && original instanceof HTMLElement) {
+  const clone = original.cloneNode(true) as HTMLElement;
+  clone.classList.add("motion-reduce:hidden");
+  track.append(clone);
+}
