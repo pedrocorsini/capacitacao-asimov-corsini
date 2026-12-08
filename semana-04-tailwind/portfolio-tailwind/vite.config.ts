@@ -12,4 +12,9 @@ export default defineConfig(({ command }) => ({
   plugins: [
     tailwindcss(),
   ],
+  build: {
+    rollupOptions: {
+      input: ['index.html', 'design-system.html'],
+    },
+  },
 }))
