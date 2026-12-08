@@ -6,9 +6,9 @@ name: CI - Capacitação Asimov Jr.
 on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
-    branches: [ "main", "semana-03-typescript" ]
+    branches: [ "main", "semana-03-typescript", "semana-04-tailwind"]
   pull_request:
-    branches: [ "main", "semana-03-typescript" ]
+    branches: [ "main", "semana-03-typescript", "semana-04-tailwind" ]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
