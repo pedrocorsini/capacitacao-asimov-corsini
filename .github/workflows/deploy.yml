@@ -1,67 +1,119 @@
-# This is a basic workflow to help you get started with Actions
-
 name: CI - Capacitação Asimov Jr.
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the "main" branch
   push:
-    branches: [ "main", "semana-03-typescript" ]
+    branches: ["main", "semana-02-html-css", "semana-03-typescript", "semana-04-tailwind"]
   pull_request:
-    branches: [ "main", "semana-03-typescript" ]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: ["main", "semana-02-html-css", "semana-03-typescript", "semana-04-tailwind"]
   workflow_dispatch:
-  
+
 permissions:
   contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "build"
   build:
-    # The type of runner that the job will run on
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: semana-03-typescript/lista-tarefas
     steps:
       - uses: actions/checkout@v4
+
+      # Sem cache: as branches mais antigas não possuem package-lock.json.
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
-          cache-dependency-path: semana-03-typescript/lista-tarefas/package-lock.json
-          
-      - name: Instalar dependências
+          node-version: 22
+
+      - name: Preparar estrutura do site
+        run: mkdir -p site
+
+      # Semana 02 - Portfólio HTML/CSS (estático, sem etapa de build)
+      - name: Publicar portfólio da semana 02
+        if: hashFiles('semana-02-html-css/portfolio/index.html') != ''
+        run: |
+          mkdir -p site/semana-02-html-css
+          cp -r semana-02-html-css/portfolio site/semana-02-html-css/portfolio
+
+      # Semana 03 - Lista de tarefas em TypeScript
+      - name: Instalar dependências da lista de tarefas
+        if: hashFiles('semana-03-typescript/lista-tarefas/package.json') != ''
+        working-directory: semana-03-typescript/lista-tarefas
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
-        
-      - name: Compilar TypeScript
-        run: npx tsc
+      - name: Lint, testes e build da lista de tarefas
+        if: hashFiles('semana-03-typescript/lista-tarefas/package.json') != ''
+        working-directory: semana-03-typescript/lista-tarefas
+        run: |
+          npm run lint
+          npm test
+          npx tsc
 
-      - name: Conferir saída
-        run: ls -R dist
-        
-      - name: Remover node_modules
-        run: rm -rf node_modules
-        
+      - name: Publicar lista de tarefas
+        if: hashFiles('semana-03-typescript/lista-tarefas/package.json') != ''
+        run: |
+          mkdir -p site/semana-03-typescript/lista-tarefas/src
+          cp -r semana-03-typescript/lista-tarefas/src/index.html \
+                semana-03-typescript/lista-tarefas/src/assets \
+                site/semana-03-typescript/lista-tarefas/src/
+          cp -r semana-03-typescript/lista-tarefas/dist \
+                site/semana-03-typescript/lista-tarefas/
+
+      # Semana 04 - Portfólio com Tailwind CSS (Vite)
+      - name: Instalar dependências do portfólio Tailwind
+        if: hashFiles('semana-04-tailwind/portfolio-tailwind/package.json') != ''
+        working-directory: semana-04-tailwind/portfolio-tailwind
+        run: npm ci
+
+      - name: Build do portfólio Tailwind
+        if: hashFiles('semana-04-tailwind/portfolio-tailwind/package.json') != ''
+        working-directory: semana-04-tailwind/portfolio-tailwind
+        run: npm run build
+
+      - name: Publicar portfólio Tailwind
+        if: hashFiles('semana-04-tailwind/portfolio-tailwind/package.json') != ''
+        run: |
+          mkdir -p site/semana-04-tailwind
+          cp -r semana-04-tailwind/portfolio-tailwind/dist \
+                site/semana-04-tailwind/portfolio-tailwind
+
+      - name: Gerar página inicial
+        run: |
+          {
+            echo '<!DOCTYPE html>'
+            echo '<html lang="pt-BR">'
+            echo '<head>'
+            echo '  <meta charset="UTF-8">'
+            echo '  <meta name="viewport" content="width=device-width, initial-scale=1.0">'
+            echo '  <title>Capacitação Asimov Jr.</title>'
+            echo '</head>'
+            echo '<body>'
+            echo '  <h1>Capacitação Asimov Jr.</h1>'
+            echo '  <ul>'
+            if [ -d site/semana-02-html-css/portfolio ]; then
+              echo '    <li><a href="semana-02-html-css/portfolio/">Portfólio - Semana 02 (HTML &amp; CSS)</a></li>'
+            fi
+            if [ -f site/semana-03-typescript/lista-tarefas/src/index.html ]; then
+              echo '    <li><a href="semana-03-typescript/lista-tarefas/src/index.html">Lista de Tarefas - Semana 03 (TypeScript)</a></li>'
+            fi
+            if [ -f site/semana-04-tailwind/portfolio-tailwind/index.html ]; then
+              echo '    <li><a href="semana-04-tailwind/portfolio-tailwind/">Portfólio - Semana 04 (Tailwind CSS)</a></li>'
+            fi
+            echo '  </ul>'
+            echo '</body>'
+            echo '</html>'
+          } > site/index.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
 
   deploy:
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/semana-03-typescript')
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
