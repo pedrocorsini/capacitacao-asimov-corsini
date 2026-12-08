@@ -31,7 +31,7 @@
         </button>
 
         <button id="theme-toggle"
-          class="theme-toggle inline-grid h-11 w-11 place-items-center text-ink transition-transform duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          class="theme-toggle inline-grid h-11 w-11 place-items-center text-ink transition-transform duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent cursor-pointer"
           type="button" aria-label="Alternar tema" aria-pressed="false" hidden>
           <svg class="theme-moon col-start-1 row-start-1" viewBox="0 0 24 24" width="22" height="22" fill="none"
             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -88,7 +88,7 @@
           </a>
 
           <a href="https://github.com/pedrocorsini" target="_blank" rel="noopener noreferrer"
-            class="border border-hairline px-6 py-3 text-ink transition-colors hover:bg-surface">
+            class="border border-hairline px-6 py-3 text-ink transition-colors hover:bg-surface hover:border-accent">
             GitHub ↗
           </a>
         </div>
@@ -105,8 +105,7 @@
       </div>
     </section>
 
-    <section id="sobre"
-      class="section-container">
+    <section id="sobre" class="section-container">
       <div class="md:col-span-4" data-reveal>
         <p class="section-index">
           01 — SOBRE
@@ -149,8 +148,7 @@
     </section>
 
 
-    <section id="skills"
-      class="section-container">
+    <section id="skills" class="section-container">
       <div class="md:col-span-4" data-reveal>
         <p class="section-index">
           02 — SKILLS
@@ -227,12 +225,11 @@
             perfil público. SPA em React consumindo uma API REST em Java.
           </p>
           <div class="mt-auto flex flex-wrap gap-5 pt-8">
-            <a class="project-link"
-              href="https://www.corsabox.app/" target="_blank" rel="noopener noreferrer">
+            <a class="project-link" href="https://www.corsabox.app/" target="_blank" rel="noopener noreferrer">
               Visitar site ↗
             </a>
-            <a class="project-link"
-              href="https://github.com/pedrocorsini/corsabox" target="_blank" rel="noopener noreferrer">
+            <a class="project-link" href="https://github.com/pedrocorsini/corsabox" target="_blank"
+              rel="noopener noreferrer">
               GitHub ↗
             </a>
           </div>
@@ -240,8 +237,7 @@
 
         <a href="https://www.corsabox.app/" target="_blank" rel="noopener noreferrer" aria-label="Visitar CorsaBox">
           <img src="/src/assets/images/corsabox.webp" alt="Tela inicial da CorsaBox"
-            class="aspect-video h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
-            loading="lazy">
+            class="aspect-video h-full w-full object-cover project-image-animation" loading="lazy">
         </a>
       </article>
 
@@ -255,16 +251,11 @@
               Analisador léxico e sintático de uma linguagem didática inspirada em
               C/C++, criada para o estudo de compiladores.
             </p>
-            <a class="mt-6 inline-block project-link"
-              href="https://github.com/pedrocorsini/project-hail-mary-pp" target="_blank" rel="noopener noreferrer">
+            <a class="mt-6 inline-block project-link" href="https://github.com/pedrocorsini/project-hail-mary-pp"
+              target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
           </div>
-          <a href="https://github.com/pedrocorsini/project-hail-mary-pp" target="_blank" rel="noopener noreferrer"
-            aria-label="Ver Project Hail Mary++ no GitHub">
-            <img src="/src/assets/images/phm.webp" alt="Imagem do projeto Project Hail Mary++"
-              class="aspect-video w-full object-cover" loading="lazy">
-          </a>
         </article>
 
         <article class="project-card">
@@ -276,22 +267,50 @@
               Microcontrolador de 4 bits em Verilog HDL para a FPGA DE10-Lite, com
               fins educacionais.
             </p>
-            <a class="mt-6 inline-block project-link"
-              href="https://github.com/pedrocorsini/4bit-microcore" target="_blank" rel="noopener noreferrer">
+            <a class="mt-6 inline-block project-link" href="https://github.com/pedrocorsini/4bit-microcore"
+              target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
           </div>
-          <a href="https://github.com/pedrocorsini/4bit-microcore" target="_blank" rel="noopener noreferrer"
-            aria-label="Ver 4-bit MicroCore no GitHub">
-            <img src="/src/assets/images/4bit-microcore.webp" alt="Diagrama do microcontrolador 4-bit MicroCore"
-              class="aspect-video w-full bg-surface-2 object-contain" loading="lazy">
-          </a>
         </article>
+
+        <article class="project-card">
+          <div class="p-6">
+            <p class="mb-3 font-mono text-xs tracking-[0.16em] text-accent">04</p>
+            <h3 class="text-2xl font-semibold text-ink">Plant Diagnosis App</h3>
+            <p class="mt-2 font-mono text-xs text-muted">Python · Flask · YOLO · Raspberry Pi</p>
+            <p class="mt-4 leading-relaxed text-muted">
+              Aplicativo desenvolvido para classificar o estado de saúde de plantas (saudáveis ou com bactérias)
+              utilizando um modelo YOLO treinado em PyTorch.
+            </p>
+            <a class="mt-6 inline-block project-link" href="https://github.com/pedrocorsini/plant-diagnosis-app"
+              target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="p-6">
+            <p class="mb-3 font-mono text-xs tracking-[0.16em] text-accent">05</p>
+            <h3 class="text-2xl font-semibold text-ink">AI Garden Assistant</h3>
+            <p class="mt-2 font-mono text-xs text-muted">Python · Raspberry Pi · Ollama</p>
+            <p class="mt-4 leading-relaxed text-muted">
+              AI Garden Assistant is a smart plant-care system that combines Generative AI with embedded systems. A
+              Raspberry Pi 5 runs a Small Language Model (Llama 3.2 via Ollama) locally to interpret plant names,
+              generate ideal environmental profiles, and control hardware (heating, ventilation, humidification). 
+            </p>
+            <a class="mt-6 inline-block project-link" href="https://github.com/pedrocorsini/ai-garden-assistant"
+              target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <section id="contatos" aria-labelledby="contatos-titulo"
-      class="section-container">
+    <section id="contatos" aria-labelledby="contatos-titulo" class="section-container">
       <div class="md:col-span-4" data-reveal>
         <p class="section-index">
           04 — CONTATO
@@ -309,14 +328,14 @@
 
         <ul aria-label="Redes sociais" class="mt-10 flex flex-wrap gap-x-8 gap-y-4">
           <li>
-            <a class="text-muted nav-link" href="https://www.linkedin.com/in/pedrocorsini/"
-              target="_blank" rel="noopener noreferrer">
+            <a class="text-muted nav-link" href="https://www.linkedin.com/in/pedrocorsini/" target="_blank"
+              rel="noopener noreferrer">
               LinkedIn ↗
             </a>
           </li>
           <li>
-            <a class="text-muted nav-link" href="https://www.instagram.com/corsiniz_/"
-              target="_blank" rel="noopener noreferrer">
+            <a class="text-muted nav-link" href="https://www.instagram.com/corsiniz_/" target="_blank"
+              rel="noopener noreferrer">
               Instagram ↗
             </a>
           </li>
