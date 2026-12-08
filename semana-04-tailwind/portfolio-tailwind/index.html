@@ -5,10 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#161c1a">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <title>Pedro Corsini | Portfólio</title>
 </head>
@@ -33,12 +31,13 @@
   </header>
 
   <main>
-    <section id="home" class="mx-auto grid min-h-0 w-full max-w-7xl items-start gap-12 px-6 pt-12 pb-20 md:grid-cols-12 md:pt-16 md:pb-28">
+    <section id="home"
+      class="mx-auto grid min-h-0 w-full max-w-7xl items-start gap-12 px-6 pt-12 pb-20 md:grid-cols-12 md:pt-16 md:pb-28">
 
       <figure class="mx-auto w-full max-w-sm md:col-span-5 md:justify-self-start">
         <div class="overflow-hidden border border-hairline bg-surface">
-          <img src="/src/assets/images/corsini_square.webp" alt="Pedro Corsini" class="aspect-square w-full object-cover"
-            fetchpriority="high">
+          <img src="/src/assets/images/corsini_square.webp" alt="Pedro Corsini"
+            class="aspect-square w-full object-cover" fetchpriority="high">
         </div>
       </figure>
 
@@ -70,22 +69,46 @@
       </div>
     </section>
 
-    <section id="sobre" class="container">
-      <h2>Sobre Mim</h2>
-      <div>
-        <p class="lead">Estudante de Engenharia de Computação | Desenvolvedor Back-end | Drone Systems & Hardware</p>
-        <p>Graduando em Engenharia de Computação pela Universidade Federal de Itajubá (UNIFEI), com foco em
-          desenvolvimento de software, sistemas embarcados e resolução de problemas.</p>
-        <p>Experiência em programação com Java, C, C++ e Python, com atenção à organização, legibilidade e manutenção
-          do código. No desenvolvimento back-end, trabalho com Java e Spring Boot, construindo APIs REST, implementando
-          regras de negócio e integrando bancos de dados PostgreSQL e APIs externas.</p>
-        <p>Sou ex-membro da Black Bee Drones, primeira equipe de drones autônomos da América Latina, atuando na área de
-          hardware e sistemas embarcados. Minhas atividades incluem montagem, manutenção e integração de sistemas e
-          componentes, além da pilotagem de drones.</p>
-        <p>Participação em competições como SAE EletroQuad, de âmbito nacional, e IMAV, internacional, trabalhando em
-          soluções com foco em eficiência e estabilidade.</p>
-        <p>Atualmente sou trainee na Asimov Jr. e estou em busca de oportunidades de estágio para continuar aprendendo e
-          construindo coisas úteis.</p>
+    <section id="sobre"
+      class="mx-auto grid w-full max-w-7xl scroll-mt-24 gap-10 border-t border-hairline px-6 py-20 md:grid-cols-12 md:py-28">
+      <div class="md:col-span-4">
+        <p class="mb-4 font-mono text-xs tracking-[0.2em] text-accent">
+          01 — SOBRE
+        </p>
+        <h2 class="text-4xl font-semibold leading-[0.95] tracking-[-0.03em] text-ink md:text-6xl">
+          Aprendo <span class="font-serif italic font-normal">construindo.</span>
+        </h2>
+      </div>
+
+      <div class="md:col-span-8">
+        <p class="mb-8 text-4xl leading-relaxed text-ink font-serif font-normal">
+          Back-end Developer, Drone Systems &amp; Hardware
+        </p>
+
+        <div class="space-y-5 text-base leading-relaxed text-muted">
+          <p>
+            Graduando em Engenharia de Computação pela Universidade Federal de Itajubá (UNIFEI), com foco em
+            desenvolvimento de software, sistemas embarcados e resolução de problemas.
+          </p>
+          <p>
+            Experiência em programação com Java, C, C++ e Python, com atenção à organização, legibilidade e manutenção
+            do código. No desenvolvimento back-end, trabalho com Java e Spring Boot, construindo APIs REST,
+            implementando
+            regras de negócio e integrando bancos de dados PostgreSQL e APIs externas.
+          </p>
+          <p>
+            Sou ex-membro da Black Bee Drones, primeira equipe de drones autônomos da América Latina, atuando na área de
+            hardware e sistemas embarcados. Minhas atividades incluem montagem, manutenção e integração de sistemas e
+            componentes, além da pilotagem de drones.
+          </p>
+          <p>
+            Participação em competições como SAE EletroQuad, de âmbito nacional, e IMAV, internacional, trabalhando em
+            soluções com foco em eficiência e estabilidade.
+          </p>
+          <p>
+            Atualmente sou trainee na Asimov Jr. e estou em busca de oportunidades de estágio para continuar aprendendo
+            e construindo coisas úteis.</p>
+        </div>
       </div>
     </section>
 
