@@ -1,4 +1,3 @@
-import './assets/css/style.css'
 import "./marquee";
 
 const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle')
@@ -66,4 +65,25 @@ if (track && original instanceof HTMLElement) {
   const clone = original.cloneNode(true) as HTMLElement;
   clone.classList.add("motion-reduce:hidden");
   track.append(clone);
+}
+
+if (document.documentElement.classList.contains('motion-enabled')) {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-visible', '')
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    { 
+        threshold: 0.1,
+        rootMargin: '0px 0px -180px 0px',
+     }
+  )
+
+  document.querySelectorAll('[data-reveal]').forEach((element) => {
+    revealObserver.observe(element)
+  })
 }
