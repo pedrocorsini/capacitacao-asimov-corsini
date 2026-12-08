@@ -10,6 +10,7 @@ Capacitação da semana 04 sobre Tailwind CSS.
 - Alternância entre temas claro e escuro, com preferência salva no navegador.
 - Seções de apresentação, sobre, habilidades, projetos e contato.
 - Animações de entrada e faixa de tecnologias com suporte a movimento reduzido.
+- Criação da página de Design System contendo os componentes de design para reutilizações futuras.
 
 ## Portfólio Remodelado
 
