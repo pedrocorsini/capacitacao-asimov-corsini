@@ -1,59 +1,58 @@
-# GerenciadorTarefasV1
+# Semana 05 Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.33.
+Capacitação da semana 05 sobre Angular.
 
-## Development server
+- Aplicação Angular de gerenciamento de tarefas desenvolvida neste projeto.
+- Branch `semana-05-angular` criada. [Ver todos os commits](https://github.com/pedrocorsini/capacitacao-asimov-corsini/commits/semana-05-angular/).
+- Cadastro, edição, conclusão e remoção de tarefas.
+- Organização por status e filtros por status e prioridade.
+- Página de detalhe com rota própria para cada tarefa.
+- Persistência dos dados no navegador com `localStorage`.
+- Interface responsiva com Tailwind CSS v4 e tokens do design system.
+- Componentes standalone reutilizáveis com `@Input` e `@Output`.
+- Uso de signals, control flow (`@if`/`@for`) e pipes.
 
-To start a local development server, run:
+## Gerenciador de tarefas
 
-```bash
-ng serve
-```
+A aplicação organiza as tarefas nas colunas Pendentes, Em andamento e Concluídas. Cada tarefa possui título obrigatório, descrição opcional, status, prioridade e prazo opcional. A data de criação é exibida no card.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+O formulário permite cadastrar e editar tarefas. A ação principal avança o status entre Pendente, Em andamento e Concluída, enquanto os filtros de status e prioridade podem ser combinados. A remoção é feita diretamente pelo card.
 
-## Code scaffolding
+A rota `/tarefas` exibe o quadro e o formulário; `/tarefas/:id` apresenta os detalhes da tarefa. As tarefas são salvas no `localStorage`, mantendo os dados após recarregar a página.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+O layout segue o design system da semana 04, com paleta escura, acentos em cobre, tipografia Archivo, Instrument Serif e JetBrains Mono e tokens integrados ao Tailwind CSS v4.
 
-```bash
-ng generate component component-name
-```
+### Como executar localmente
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Com Node.js e npm instalados, execute os comandos a partir da raiz do repositório.
 
 ```bash
-ng build
+cd semana-05-angular/gerenciador-tarefas-v1
+npm ci
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Acesse [`http://localhost:4200/`](http://localhost:4200/). A aplicação recarrega automaticamente ao alterar os arquivos.
 
-## Running unit tests
+### Build e testes
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Ainda na pasta do projeto, execute:
 
 ```bash
-ng test
+npm run build
+npm test
 ```
 
-## Running end-to-end tests
+O build de produção é gerado em `dist/`. Os testes unitários utilizam o Vitest.
 
-For end-to-end (e2e) testing, run:
+## Tecnologias utilizadas
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Tecnologia | Aplicação |
+| --- | --- |
+| Angular | Componentes standalone, signals, rotas, formulários e comunicação com `@Input`/`@Output` |
+| TypeScript | Modelos de tarefa, tipagem do serviço e dos componentes |
+| Tailwind CSS v4 | Estilização, layout responsivo e tokens do design system |
+| Angular Router | Navegação entre a lista e o detalhe da tarefa |
+| `localStorage` | Persistência das tarefas no navegador |
+| Vitest | Testes unitários |
+| Angular CLI | Criação do projeto, servidor de desenvolvimento e build |
