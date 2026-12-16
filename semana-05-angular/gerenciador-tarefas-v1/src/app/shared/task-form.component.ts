@@ -5,7 +5,7 @@ import { Task, TaskPriority, TaskStatus } from '../core/task';
 @Component({ selector: 'app-task-form', standalone: true, imports: [FormsModule], template: `
   <form (ngSubmit)="submit()" class="mb-12 grid gap-x-5 gap-y-4 border border-hairline bg-surface p-5 md:grid-cols-12 md:p-7">
     <label class="text-sm font-medium text-ink md:col-span-5">Tarefa
-      <input [(ngModel)]="title" name="title" required maxlength="100" placeholder="O que precisa ser feito?" class="task-field" />
+      <input [(ngModel)]="title" name="title" required maxlength="100" placeholder="Digite o título da tarefa..." class="task-field" />
     </label>
     <label class="text-sm font-medium text-ink md:col-span-7">Descrição
       <input [(ngModel)]="description" name="description" placeholder="Opcional" class="task-field" />

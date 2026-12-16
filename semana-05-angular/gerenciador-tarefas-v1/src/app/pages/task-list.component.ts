@@ -8,9 +8,9 @@ import { TaskCardComponent } from '../shared/task-card.component';
 import { PriorityFilterComponent } from '../shared/priority-filter.component';
 
 @Component({ selector: 'app-task-list', standalone: true, imports: [TaskCountPipe, TaskFormComponent, StatusFilterComponent, PriorityFilterComponent, TaskCardComponent], template: `
-  <section class="pb-16"><header class="border-b border-hairline py-14 md:py-20"><div class="grid gap-6 md:grid-cols-12 md:items-end"><div class="md:col-span-8"><p class="task-caption mb-5">01 — ORGANIZAÇÃO PESSOAL</p><h1 class="text-5xl font-semibold leading-[0.9] tracking-tighter sm:text-7xl">Menos ruído.<br><span class="font-serif font-normal italic text-accent">Mais feito.</span></h1></div>
-    <p class="max-w-sm leading-relaxed text-muted md:col-span-4 md:justify-self-end">Uma lista simples para tirar as ideias da cabeça e colocar as tarefas em movimento.</p></div></header>
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline py-6"><p class="task-caption">{{ service.count() | taskCount }} NO SEU FLUXO</p><div class="flex flex-wrap gap-4"><app-status-filter [status]="status()" (changed)="status.set($event)" /><app-priority-filter [priority]="priority()" (changed)="priority.set($event)" /></div></div>
+  <section class="pb-16"><header class="border-b border-hairline py-14 md:py-20"><div class="grid gap-6 md:grid-cols-12 md:items-end"><div class="md:col-span-8"><p class="task-caption mb-5">01 - ORGANIZAÇÃO PESSOAL</p><h1 class="text-5xl font-semibold leading-[0.9] tracking-tighter sm:text-7xl">Menos bagunça.<br><span class="font-serif font-normal italic text-accent">Mais organização.</span></h1></div>
+    <p class="max-w-sm leading-relaxed text-muted md:col-span-4 md:justify-self-end">Um simples gerenciador de tarefas para organizar seu dia a dia.</p></div></header>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline py-6"><p class="task-caption">{{ service.count() | taskCount }} NA SUA LISTA</p><div class="flex flex-wrap gap-4"><app-status-filter [status]="status()" (changed)="status.set($event)" /><app-priority-filter [priority]="priority()" (changed)="priority.set($event)" /></div></div>
     <app-task-form [task]="editingTask()" (saved)="saveTask($event)" (cancel)="editingTask.set(null)" />
     <div class="grid items-start gap-5 md:grid-cols-3">
       @for (column of columns; track column.status) {
