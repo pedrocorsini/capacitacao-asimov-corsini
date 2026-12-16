@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --surface: #101216;
+  --surface-2: #16191e;
+  --ink: #f3f1eb;
+  --muted: #9ea1a7;
+  --hairline: rgb(243 241 235 / 10%);
+  --accent: #e08a56;
+  --accent-ink: #1b100a;
+}
+
+@layer base {
+  html { min-height: 100%; }
+  body { min-height: 100vh; margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+  * { border-color: var(--hairline); }
+  button, select, input { font: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+@layer components {
+  .task-card { @apply border border-hairline bg-surface p-5 transition-colors hover:border-accent; }
+  .task-button { @apply inline-flex min-h-10 items-center justify-center border border-hairline px-4 text-sm text-ink transition hover:border-accent hover:bg-surface-2; }
+  .task-button-primary { @apply border-accent bg-accent px-5 font-medium text-accent-ink hover:brightness-110; }
+  .task-field { @apply mt-2 w-full border border-hairline bg-bg px-3 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-none; }
+  .task-caption { @apply font-mono text-[0.65rem] uppercase tracking-[0.16em] text-accent; }
+}
