@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, catchError, finalize, tap, throwError } from 'rxjs';
+import { Observable, catchError, finalize, map, tap, throwError } from 'rxjs';
 import { Task, TaskInput, TasksState } from './task';
 
 @Injectable({ providedIn: 'root' })
@@ -17,6 +17,7 @@ export class TaskService {
   list(): Observable<Task[]> {
     this.state.update((state) => ({ ...state, loading: true, error: null }));
     return this.http.get<Task[]>(this.api).pipe(
+      map((items) => items.map((task) => this.normalizeTask(task))),
       tap((items) => this.state.update((state) => ({ ...state, items }))),
       catchError((error: unknown) => {
         this.state.update((state) => ({
@@ -31,17 +32,19 @@ export class TaskService {
 
   create(input: TaskInput): Observable<Task> {
     const task = { ...input, createdAt: new Date().toISOString() };
-    return this.mutate(this.http.post<Task>(this.api, task), (created) => [
-      created,
-      ...this.tasks(),
-    ]);
+    const request = this.http
+      .post<Task>(this.api, task)
+      .pipe(map((created) => this.normalizeTask(created)));
+    return this.mutate(request, (created) => [created, ...this.tasks()]);
   }
 
   update(id: number, input: TaskInput): Observable<Task> {
     const current = this.tasks().find((task) => task.id === id);
-    return this.mutate(
-      this.http.put<Task>(`${this.api}/${id}`, { ...current, ...input }),
-      (updated) => this.tasks().map((task) => (task.id === id ? updated : task)),
+    const request = this.http
+      .put<Task>(`${this.api}/${id}`, { ...current, ...input })
+      .pipe(map((updated) => this.normalizeTask(updated)));
+    return this.mutate(request, (updated) =>
+      this.tasks().map((task) => (task.id === id ? updated : task)),
     );
   }
 
@@ -63,7 +66,11 @@ export class TaskService {
   }
 
   find(id: number): Task | undefined {
-    return this.tasks().find((task) => task.id === id);
+    return this.tasks().find((task) => String(task.id) === String(id));
+  }
+
+  private normalizeTask(task: Task): Task {
+    return { ...task, id: Number(task.id) };
   }
 
   private mutate<T>(request: Observable<T>, update: (result: T) => Task[]): Observable<T> {
