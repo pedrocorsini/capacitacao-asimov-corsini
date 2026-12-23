@@ -6,6 +6,7 @@ Capacitação da semana 06 sobre Angular.
 - Branch `semana-06-angular` criada. [Ver todos os commits](https://github.com/pedrocorsini/capacitacao-asimov-corsini/commits/semana-06-angular/).
 - Cadastro, edição, mudança de status e remoção de tarefas.
 - Organização em colunas e filtros por status e prioridade.
+- Visão de prazos agrupada em atrasadas, hoje, próximos 7 dias, mais adiante e sem prazo.
 - Formulário reativo com validação do título.
 - Persistência dos dados em API local com JSON Server.
 - Tema claro e escuro com preferência salva no navegador.
@@ -16,7 +17,7 @@ Capacitação da semana 06 sobre Angular.
 
 A aplicação organiza as tarefas nas colunas Pendente, Em Andamento e Concluída. Cada tarefa tem título, descrição opcional, prioridade e prazo opcional. Os cards permitem editar, avançar o status e remover tarefas. A lista também exibe o total de tarefas, as tarefas em aberto e as concluídas.
 
-A rota `/tarefas` apresenta o quadro e o formulário. A rota `/tarefas/:id` mostra os detalhes de uma tarefa. O acesso às rotas de tarefas passa por uma tela local de demonstração, sem autenticação por senha.
+A rota `/tarefas` apresenta o quadro e o formulário. A rota `/tarefas/:id` mostra os detalhes de uma tarefa, e `/prazos` organiza as tarefas abertas pela data de vencimento. O acesso às rotas de tarefas passa por uma tela local de demonstração, sem autenticação por senha.
 
 O Angular acessa `http://localhost:3333/tasks`. Os dados iniciais e as alterações ficam no arquivo `db.json`, servido pelo JSON Server. A aplicação mantém o visual da semana 05, com Archivo, Instrument Serif, JetBrains Mono e os temas escuro e claro inspirados no portfolio da semana 04.
 

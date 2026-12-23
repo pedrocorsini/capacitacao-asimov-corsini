@@ -1,5 +1,6 @@
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Task, TaskInput, TaskPriority, TaskStatus } from '../core/task';
 import { TaskService } from '../core/task.service';
 import { TaskCountPipe } from '../core/task-count.pipe';
@@ -59,11 +60,7 @@ import { TaskStatsComponent } from '../shared/task-stats.component';
         <p class="py-10 text-sm text-muted">Carregando tarefas…</p>
       }
       <app-task-stats [tasks]="service.tasks()" />
-      <app-task-form
-        [task]="editingTask()"
-        (saved)="saveTask($event)"
-        (cancel)="editingTask.set(null)"
-      />
+      <app-task-form [task]="editingTask()" (saved)="saveTask($event)" (cancel)="cancelEditing()" />
       <div class="grid items-start gap-5 md:grid-cols-3">
         @for (column of columns; track column.status) {
           <section
@@ -100,6 +97,8 @@ import { TaskStatsComponent } from '../shared/task-stats.component';
 })
 export class TaskListComponent {
   readonly service = inject(TaskService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   readonly editingTask = signal<Task | null>(null);
   readonly status = signal<TaskStatus | 'Todas'>('Todas');
@@ -127,7 +126,13 @@ export class TaskListComponent {
     this.service
       .list()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({ error: () => undefined });
+      .subscribe({
+        next: () => {
+          const taskId = Number(this.route.snapshot.queryParamMap.get('editar'));
+          if (taskId) this.startEditing(taskId);
+        },
+        error: () => undefined,
+      });
   }
 
   columnTasks(status: TaskStatus): Task[] {
@@ -141,9 +146,29 @@ export class TaskListComponent {
   saveTask(input: TaskInput): void {
     const task = this.editingTask();
     const request = task ? this.service.update(task.id, input) : this.service.create(input);
-    request
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({ next: () => this.editingTask.set(null), error: () => undefined });
+    request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: () => {
+        this.editingTask.set(null);
+        this.clearEditQuery();
+      },
+      error: () => undefined,
+    });
+  }
+
+  cancelEditing(): void {
+    this.editingTask.set(null);
+    this.clearEditQuery();
+  }
+
+  private clearEditQuery(): void {
+    if (this.route.snapshot.queryParamMap.has('editar')) {
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { editar: null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
+    }
   }
 
   toggle(id: number): void {

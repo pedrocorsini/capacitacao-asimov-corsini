@@ -12,6 +12,18 @@ import { ThemeService } from '../core/theme.service';
         <a routerLink="/tarefas" class="font-mono text-sm tracking-widest"
           >Gerenciador de Tarefas</a
         >
+        <div class="ml-auto flex items-center gap-4">
+          <a
+            routerLink="/tarefas"
+            class="font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:text-accent"
+            >Quadro</a
+          >
+          <a
+            routerLink="/prazos"
+            class="font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:text-accent"
+            >Prazos</a
+          >
+        </div>
         <button
           type="button"
           class="theme-toggle inline-grid h-11 w-11 cursor-pointer place-items-center text-ink transition-transform duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"

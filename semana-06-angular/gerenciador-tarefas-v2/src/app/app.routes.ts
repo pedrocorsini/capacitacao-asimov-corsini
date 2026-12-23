@@ -15,6 +15,12 @@ export const routes: Routes = [
       import('./pages/task-detail.component').then((module) => module.TaskDetailComponent),
   },
   {
+    path: 'prazos',
+    canMatch: [authGuard],
+    loadComponent: () =>
+      import('./pages/due-dates.component').then((module) => module.DueDatesComponent),
+  },
+  {
     path: 'login',
     loadComponent: () => import('./pages/login.component').then((module) => module.LoginComponent),
   },
