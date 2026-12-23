@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --font-sans: 'Archivo', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --surface: #101216;
+  --surface-2: #16191e;
+  --ink: #f3f1eb;
+  --muted: #9ea1a7;
+  --hairline: rgb(243 241 235 / 10%);
+  --accent: #e08a56;
+  --accent-ink: #1b100a;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f1e9;
+  --surface: #fbf9f3;
+  --surface-2: #ede8dc;
+  --ink: #14161a;
+  --muted: #5f6268;
+  --hairline: rgb(20 22 26 / 12%);
+  --accent: #a24e1e;
+  --accent-ink: #fff8f2;
+}
+
+.theme-toggle svg {
+  grid-area: 1 / 1;
+}
+
+.theme-toggle .theme-sun,
+html[data-theme='light'] .theme-toggle .theme-moon {
+  opacity: 0;
+}
+
+html[data-theme='light'] .theme-toggle .theme-sun {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle,
+  .theme-toggle svg {
+    transition:
+      transform 220ms ease,
+      opacity 220ms ease;
+  }
+
+  .theme-toggle .theme-sun {
+    transform: rotate(-45deg) scale(0.8);
+  }
+
+  html[data-theme='light'] .theme-toggle .theme-moon {
+    transform: rotate(45deg) scale(0.8);
+  }
+
+  html[data-theme='light'] .theme-toggle .theme-sun {
+    transform: rotate(0) scale(1);
+  }
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+  }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  * {
+    border-color: var(--hairline);
+  }
+  button,
+  select,
+  input {
+    font: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .task-card {
+    @apply border border-hairline bg-surface p-5 transition-colors hover:border-accent;
+  }
+  .task-button {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 border border-hairline bg-transparent px-4 text-sm font-medium text-ink transition-colors duration-150 hover:border-accent hover:bg-surface-2 active:translate-y-px;
+  }
+  .task-button-primary {
+    @apply border-accent bg-accent px-5 font-medium text-accent-ink;
+  }
+  .task-button-danger {
+    @apply border-rose-400/30 text-rose-300 hover:border-rose-400 hover:bg-rose-400/10;
+  }
+  .task-button:disabled {
+    @apply cursor-not-allowed opacity-40 hover:border-hairline hover:bg-transparent;
+  }
+  .task-field {
+    @apply mt-2 w-full border border-hairline bg-bg px-3 py-3 text-ink placeholder:text-muted focus:border-accent focus:outline-none;
+  }
+  .task-caption {
+    @apply font-mono text-[0.65rem] uppercase tracking-[0.16em] text-accent;
+  }
+}
+
+/* O botão primário conserva o fundo de destaque no hover do botão comum. */
+.task-button.task-button-primary:hover {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  filter: brightness(1.1);
+}

@@ -59,7 +59,7 @@ Sou **estudante de Engenharia de Computação na Universidade Federal de Itajub�
 | Semana 2 | 10/11 a 17/11 | [HTML e CSS](semana-02-html-css/) | ✅ Concluído |
 | Semana 3 | 17/11 a 01/12 | [TypeScript](semana-03-typescript/) | ✅ Concluído |
 | Semana 4 | 01/12 a 08/12 | [Tailwind CSS](semana-04-tailwind/) | ✅ Concluído |
-| Semana 5 | 08/12 a 15/12 | Angular — Parte 1 | ⬜ Não iniciado |
+| Semana 5 | 08/12 a 15/12 | [Angular — Parte 1](semana-05-angular/) | ✅ Concluído |
 | Semana 6 | 15/12 a 22/12 | Angular — Parte 2 | ⬜ Não iniciado |
 | — | 23/12 a 04/01 | Recesso de fim de ano | — |
 | Semana 7 | 05/01 a 12/01 | Firebase | ⬜ Não iniciado |
